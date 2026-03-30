@@ -4,7 +4,7 @@ pipeline {
         DOCKER_IMAGE = 'username/repository'  
         DOCKER_TAG = 'latest'
         K8S_DEPLOYMENT_FILE = 'k8s/deployment.yaml'
-        REPO_URL='https://github.com/MohamedMagdy840/hello-lab.git'
+        REPO_URL= 'https://github.com/MohamedMagdy840/hello-lab.git'
     }
 
     
