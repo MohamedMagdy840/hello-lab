@@ -3,35 +3,45 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'username/repository'  
         DOCKER_TAG = 'latest'
-        K8S_DEPLOYMENT_FILE = 'k8s/deployment.yaml'
     }
 
-    
     stages {
         stage('Checkout') {
             steps {
-                    git branch: "${GIT_BRANCH}",
+                git branch: "${GIT_BRANCH}",
                     url: 'https://github.com/MohamedMagdy840/hello-lab.git',
                     credentialsId: 'github-token'
-
             }
         }
+
         stage('Run Hello World') {
             steps {
                 script {
-                    sh'''
+                    sh '''
                     chmod +x hello.sh
                     ./hello.sh
-                    '''     
+                    '''
                 }
             }
         }
-        stage('Build and run') {
+
+        stage('Build Docker Image') {
             steps {
                 script {
-                    sh'''
+                    sh '''
                     docker build -t ${DOCKER_IMAGE}:${DOCKER_TAG} .
-                    '''     
+                    '''
+                }
+            }
+        }
+
+        stage('Run Docker Container') {
+            steps {
+                script {
+                    sh '''
+                    docker run  -d --name my-container ${DOCKER_IMAGE}:${DOCKER_TAG}
+                    docker ps -a
+                    '''
                 }
             }
         }
