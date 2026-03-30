@@ -20,5 +20,14 @@ pipeline {
                 }
             }
         }
+        stage('run docker image') {
+            steps {
+                script {
+                    sh '''
+                    docker run --name my-nginx-container -p 8000:80 -d nginx
+                    '''
+                }
+            }
+        }
     }
 }
