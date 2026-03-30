@@ -24,7 +24,7 @@ pipeline {
             steps {
                 script {
                     sh '''
-                    docker run --name my-nginx-container -p 8000:80 -d nginx
+                    docker run --name my-nginx-container-${BUILD_NUMBER} -p 8000:80 -d nginx
                     '''
                 }
             }
