@@ -1,14 +1,17 @@
-# Use the official Python base image
-FROM python:3.9-slim
+FROM python:3.11-slim
 
-# Set the working directory
+# Set working directory
 WORKDIR /app
 
-# Copy the Python script into the container
-COPY hello.py .
+# 1. Copy the requirements file first
+COPY requirements.txt .
 
-# Expose port 5000 for the Flask app
+# 2. INSTALL the library inside the image
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 3. Copy your application code
+COPY . .
+
 EXPOSE 5000
 
-# Run the Python script
-CMD ["python", "hello.py"]
+CMD ["python", "app.py"]
