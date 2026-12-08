@@ -3,6 +3,7 @@ pipeline {
     
     environment {
         APP_NAME = 'web-app'
+        
     }
 
 
@@ -11,6 +12,7 @@ pipeline {
                 script {
                   sh ""
                     docker build -t ${APP_NAME}:${BUILD_NUMBER} .
+                    docker tag myapp ${DOCKER_USERNAME}/${APP_NAME}:latest
                    """
                 }
             }
@@ -24,6 +26,7 @@ pipeline {
                       sh """
                          echo ${DOCKER_PASSWORD} | docker login -u ${DOCKER_USERNAME} --password-stdin
                          docker push ${APP_NAME}}:${BUILD_NUMBER}
+                         
 
                       """
 
