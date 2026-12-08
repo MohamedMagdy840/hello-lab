@@ -1,36 +1,34 @@
 pipeline {
     agent any
+    
     environment {
-        DOCKER_IMAGE = 'username/repository'  
-        DOCKER_TAG = 'latest'
+        APP_NAME = 'web-app'
+        REPO_URL ="https://github.com/MohamedMagdy840/jenkins-repo.git"
     }
 
-    stages {
-        stage('Checkout') {
-            steps {
-                git branch: "${GIT_BRANCH}",
-                    url: 'https://github.com/MohamedMagdy840/hello-lab.git',
-                    credentialsId: 'github-token'
-            }
-        }
-
-        stage('Run Hello World') {
-            steps {
-                script {
-                    sh '''
-                    chmod +x hello.sh
-                    ./hello.sh
-                    '''
-                }
-            }
-        }
 
         stage('Build Docker Image') {
             steps {
                 script {
-                    sh '''
-                    docker build -t ${DOCKER_IMAGE}:${DOCKER_TAG} .
-                    '''
+                  sh ""
+                    docker build -t ${APP_NAME}:${BUILD_NUMBER} .
+                   """
+                }
+            }
+        }
+
+        stage('Push Docker Image') {
+            steps {
+                script {
+                    withCredentials([usernamePassword(credentialsId: 'docker', usernameVariable: 'DOCKER_USERNAME', passwordVariable: 'DOCKER_PASSWORD')]) {
+                        
+                      sh """
+                         echo ${DOCKER_PASSWORD} | docker login -u ${DOCKER_USERNAME} --password-stdin
+                         docker push ${APP_NAME}}:${BUILD_NUMBER}
+
+                      """
+
+                    }
                 }
             }
         }
@@ -38,10 +36,11 @@ pipeline {
         stage('Run Docker Container') {
             steps {
                 script {
-                    sh '''
-                    docker run  -d --name my-container ${DOCKER_IMAGE}:${DOCKER_TAG}
-                    docker ps -a
-                    '''
+                    // Run Docker image with build number in container name
+                    sh """
+                        docker run --name "${APP_NAME}"-${BUILD_NUMBER} -d ${APP_NAME}:${BUILD_NUMBER}
+                        docker ps
+                    """
                 }
             }
         }
