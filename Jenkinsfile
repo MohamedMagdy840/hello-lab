@@ -2,7 +2,7 @@ pipeline {
     agent any
     
     environment {
-        APP_NAME = 'web-app'
+        APP_NAME = 'web-app-nti'
         
     }
 
